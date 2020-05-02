@@ -7,3 +7,16 @@ The problem I am trying to solve is that I want to move to Orange County, Califo
 I will first need to get location data for all cities in Orange County. I will find a website that lists the cities in Orange County along with the zip code. Once I have the zip code I can then retrieve the latitude and longitude similar to what was done in the previous exercise. 
 
 With the city location data I will use Foursquare to find venues in that city which will contain categories such as "Fast Food", "Brewery", "Restaurant", etc. With this additional data I can find specific cities in Orange County that have more breweries than others.
+
+## Methodology
+I first searched on google for "Orange County zip codes". Once I found a website listing the cities, I parsed the data using beautifulsoup to create a dataframe containing Zip Code, City, and State. I then removed multiple occurrences of each city because one city can have multiple zip codes. Using the zip code from my dataframe, I queried the latitude and longitude for each zip code.
+
+Using the latitude and longitude data, I searched Foursquare for venues nearby including the category of the venue. I then found the count of each venue category for each city to calculate the frequency of each category in the city. Once I have the frequency, I filtered the dataframe for cities where "Brewery" was included as one of the top venues.
+
+## Results
+There is one city where Breweries are one of the top venues and it also happens to be the number one top venue for the city of Silverado. This appears to be the best city for me.
+
+## Discussion
+There are many ways this analysis can be done. There are other cities in Orange County that have a higher total number of breweries, but I chose to analyze based on the density of breweries compared to other categories. There are obviously other factors that will need to be reviewed to decided the best city for me, but this is a good starting point and helpful information to know.
+
+## Conclusion
